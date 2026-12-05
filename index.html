@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#163b56">
-  <meta name="description" content="Kalkulator validitas isi: I-CVI, S-CVI, modified kappa, dan Aiken's V, tanpa perlu server.">
-  <title>Content Validity Calculator | CVI, Kappa & Aiken's V</title>
+  <meta name="description" content="Kalkulator validitas isi: pilih Aiken's V atau CVI (I-CVI, S-CVI, modified kappa), langsung di browser tanpa server.">
+  <title>Content Validity Calculator | Aiken's V & CVI</title>
   <style>
 :root{--ink:#18354e;--dark:#102f49;--blue:#1e5879;--teal:#16768a;--muted:#637789;--line:#dce5ec;--paper:#fff;--bg:#f5f8fa;--input:#f0f5f8;--shadow:0 6px 20px rgba(26,58,82,.045)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--blue)}a:hover{color:var(--teal)}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7dd3e1;outline-offset:2px}
@@ -16,6 +16,10 @@
 .result-divider{height:1px;background:#cddbe4;margin:0 0 20px}.output-heading{background:#eaf2f7;border:1px solid #d5e4ec;border-left:4px solid #2a7994;border-radius:10px;padding:17px 19px;margin-bottom:15px}.output-heading h2{font-size:23px;margin:5px 0 3px}.output-heading p{color:#667a8a;font-size:12px;margin:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 17px}.metric{border:1px solid var(--line);background:white;border-radius:11px;padding:14px 14px 12px;border-top:3px solid #2b8392;min-width:0}.metric-label{font-size:11px;color:#738696;font-weight:730}.metric-value{font-size:27px;line-height:1.2;font-weight:790;letter-spacing:-.6px;color:#183f5c;margin:7px 0 4px}.metric-sub{font-size:11px;color:#7b8d98}.result-panel h2{margin:0 0 10px}.result-panel .panel-heading{margin-bottom:15px}.result-panel .panel-heading h2{margin:0 0 4px}.scroll-table{overflow-x:auto;border:1px solid #e0e9ee;border-radius:8px}.result-table{border-collapse:collapse;width:100%;font-size:12px;background:white}.result-table th{background:#edf3f6;color:#305b74;text-align:left;font-size:11px;letter-spacing:.1px;font-weight:800;white-space:nowrap}.result-table th,.result-table td{padding:11px 12px;border-bottom:1px solid #e7edf1;vertical-align:middle}.result-table tbody tr:last-child td{border-bottom:0}.result-table tbody tr:hover{background:#f7fbfd}.result-table td{white-space:nowrap}.result-table td.wrap-text{white-space:normal;min-width:140px;max-width:300px}.result-table td.status-cell{font-weight:750;font-size:11px}.status-pill{display:inline-block;padding:3px 7px;border-radius:5px}.status-pill.green{color:#157046;background:#e0f4e9}.status-pill.red{color:#a64a43;background:#ffeded}.status-pill.amber{color:#8b6a14;background:#fff5d8}.status-pill.blue{color:#27617c;background:#e6f3f8}.subtle-note{background:#f6f9fb;border:1px solid #e6edf1;padding:10px 12px;font-size:12px;color:#647b8c;border-radius:7px;line-height:1.65;margin-top:12px}.table-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.searchbox{position:relative}.searchbox span{position:absolute;left:11px;top:6px;color:#78909f;font-size:20px}.searchbox input{padding:9px 10px 9px 30px;border:1px solid #d4e2e8;border-radius:7px;width:180px;background:white;font-size:12px}.table-toolbar select,.language-picker select{background:white;border:1px solid #d5e2e9;padding:9px 8px;border-radius:7px;color:#355772;font-size:12px}.pagination{margin-top:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#718695;font-size:12px;flex-wrap:wrap}.page-btns{display:flex;align-items:center;gap:7px}.page-btns button{border:1px solid #d3e2e8;background:#f6fafb;border-radius:6px;padding:5px 9px;color:#2f586e}.page-btns button:disabled{opacity:.4;cursor:default}.details-panel{padding:0;overflow:hidden}.details-panel>summary{list-style:none;cursor:pointer;padding:17px 23px;font-size:14px;font-weight:800;color:#28506c;display:flex;justify-content:space-between}.details-panel>summary::-webkit-details-marker{display:none}.details-panel[open]>summary{border-bottom:1px solid #e3ebf0}.details-panel>.helper{margin:15px 21px}.details-panel>.scroll-table{margin:0 18px 18px}.interpretation{margin:0;color:#445e71;line-height:1.8;font-size:13px}.report-label{display:block;font-size:12px;color:#35546a;font-weight:740;margin:10px 0 7px}.report-box{min-height:146px;width:100%;resize:vertical;border:1px solid #d2e0e7;border-radius:7px;background:#f8fbfd;padding:12px;color:#3d5568;font-size:12.5px;line-height:1.7}.copy-btn{margin-top:7px}.report-rule{border-top:1px solid #e2ebf0;margin:19px 0}.language-picker{font-size:11px;color:#648092;font-weight:800;display:flex;align-items:center;gap:8px}.download-panel{border:1px solid #cadddf;background:linear-gradient(115deg,#f3f9f8,#edf5f6);padding:19px 22px;border-radius:12px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}.download-panel strong{font-size:15px;color:#285e5e}.download-panel p{font-size:12px;color:#607d83;margin:4px 0 0;max-width:480px}.download-actions{display:flex;gap:8px;flex-wrap:wrap}.download-actions .button{font-size:12px}
 .reading-page{max-width:1000px}.page-intro{padding:20px 0 24px}.page-intro h1{font-size:32px;letter-spacing:-.7px;margin:6px 0}.page-intro p{color:var(--muted);margin:0}.article-panel{padding:30px 35px;font-size:14px;line-height:1.85}.article-panel h2{font-size:20px;color:#244b64;margin:25px 0 7px}.article-panel h2:first-child{margin-top:0}.article-panel p{margin:9px 0 15px;color:#455e72}.info-note{background:#fff9eb;border-left:4px solid #d5a63f;padding:14px 18px;border-radius:8px;margin:25px 0}.info-note p{margin:5px 0 0}.reference-list{padding-left:23px}.reference-list li{padding:13px 0;border-bottom:1px solid #e6edf0;overflow-wrap:anywhere}.reference-list li:last-child{border:0}.reference-list a{display:block;font-size:12px;margin-top:4px}.site-footer{text-align:center;color:#8a9ba7;font-size:11px;padding:15px 20px 33px}.footer-separator{margin:0 8px;color:#b5c2cd}.toast{position:fixed;bottom:22px;right:24px;z-index:20;background:#164e69;color:white;padding:11px 16px;border-radius:9px;box-shadow:0 10px 25px rgba(0,0,0,.15);max-width:90vw;font-size:13px}
 @media(max-width:1100px){.workspace{grid-template-columns:295px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.download-panel{align-items:flex-start}}@media(max-width:760px){.topbar-inner{padding:12px 16px;display:block}.brand{margin-bottom:10px}.topnav{gap:0;overflow-x:auto}.nav-link{padding:9px 12px;font-size:11px;white-space:nowrap}.page-wrap{padding:15px 13px 25px}.hero{padding:22px 20px;min-height:0}.hero h1{font-size:29px}.hero-features{gap:9px 13px}.workspace{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidebar .panel{margin-bottom:6px}.panel{padding:18px}.metrics{gap:9px}.metric{padding:11px}.metric-value{font-size:23px}.article-panel{padding:23px 20px}.details-panel{padding:0}.download-panel{padding:16px}.download-actions{width:100%}}@media(max-width:560px){.sidebar{display:block}.sidebar .panel{margin-bottom:15px}.panel-heading{display:block}.table-actions,.table-toolbar{margin-top:11px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.download-actions .button{width:100%}.download-actions{display:grid}.hero-features{font-size:11px}.eyebrow{font-size:10px}.site-footer{line-height:1.7}}
+.method-picker{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px 28px;margin-bottom:22px}.method-head h2{font-size:22px;letter-spacing:-.4px;margin:4px 0 6px;color:#1b3e57}.method-head p{margin:0 0 18px;color:#5f7587;max-width:780px}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.method-card{display:flex;flex-direction:column;gap:9px;border:1.5px solid #d5e2ea;border-radius:14px;padding:20px 22px;background:#f9fbfc;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}.method-card:hover{border-color:#2a7994;box-shadow:0 10px 24px rgba(26,58,82,.08);transform:translateY(-1px)}.method-card.selected{border-color:#16768a;background:#eef8f8}.method-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.5px;color:#1e6a7c;background:#e2f3f4;border-radius:999px;padding:3px 10px}.method-card h3{margin:2px 0 0;font-size:23px;letter-spacing:-.4px;color:#183f5c}.method-card h3 small{font-size:13px;font-weight:650;color:#5f7587;letter-spacing:0;margin-left:6px}.method-card p{margin:0;color:#4b6477;line-height:1.6}.method-card ul{margin:0 0 6px;padding-left:18px;color:#4b6477;font-size:13px;line-height:1.75}.method-card .button{align-self:flex-start;margin-top:auto}.method-tip{margin:16px 0 0;padding:12px 14px;background:#fff9eb;border-left:4px solid #d5a63f;border-radius:8px;color:#5c5a4c;font-size:13px;line-height:1.65}.link-btn{border:0;background:none;padding:0;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer}.method-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid #16768a;border-radius:12px;padding:12px 16px;margin-bottom:18px;box-shadow:var(--shadow)}.method-bar span{color:#4b6477}.method-bar strong{color:#183f5c}.method-bar .button-outline{margin-top:0}
+body[data-method="aiken"] [data-only="cvi"],body[data-method="cvi"] [data-only="aiken"]{display:none!important}
+.choice-table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 16px}.choice-table th,.choice-table td{border:1px solid #e1e9ee;padding:9px 11px;text-align:left;vertical-align:top}.choice-table th{background:#edf3f6;color:#305b74}
+@media(max-width:760px){.method-grid{grid-template-columns:1fr}.method-picker{padding:20px 18px}.method-card{padding:18px}}
 
 </style>
 
@@ -36,11 +40,37 @@
       <section class="hero">
         <div class="eyebrow"><span class="eyebrow-dot"></span> PSYCHOMETRICS TOOLS <span class="version">WEB EDITION</span></div>
         <h1>Content Validity <span>Calculator</span></h1>
-        <p>Hitung I-CVI, modified kappa, S-CVI, dan Aiken’s V dari penilaian ahli, dengan dasar keputusan transparan dan laporan siap digunakan.</p>
+        <p>Hitung Aiken’s V atau CVI (I-CVI, modified kappa, S-CVI) dari penilaian ahli, dengan dasar keputusan transparan dan laporan siap digunakan.</p>
         <div class="hero-features"><span>✓ Perhitungan di browser</span><span>✓ Input & ekspor Excel</span><span>✓ Tanpa login atau server</span></div>
       </section>
 
-      <div class="workspace">
+      <section id="method-picker" class="method-picker" aria-labelledby="method-title">
+        <div class="method-head"><div class="section-label">00 / PILIH INDEKS</div><h2 id="method-title">Indeks apa yang ingin kamu hitung?</h2><p>Pilih satu indeks sebelum mengolah data. Pengaturan, hasil, draf laporan, dan file ekspor akan mengikuti pilihanmu.</p></div>
+        <div class="method-grid">
+          <article class="method-card" data-card="aiken">
+            <span class="method-tag">Skala bertingkat</span>
+            <h3>Aiken’s V</h3>
+            <p>Pakai kalau ahli menilai butir dengan skala bertingkat, misalnya 1 sampai 5, dan seluruh rentang skor ingin ikut diperhitungkan.</p>
+            <ul><li>V per butir beserta confidence interval</li><li>Right-tail p-value (Aiken, 1985)</li><li>Banyak dipakai di penelitian psikologi Indonesia</li></ul>
+            <button type="button" class="button button-primary" data-method="aiken">Hitung Aiken’s V <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="method-card" data-card="cvi">
+            <span class="method-tag">Relevan atau tidak</span>
+            <h3>CVI <small>I-CVI, S-CVI, modified kappa</small></h3>
+            <p>Pakai kalau ahli menilai relevansi butir dengan skala 1 sampai 4, lalu rating 3 dan 4 dihitung sebagai relevan.</p>
+            <ul><li>I-CVI dan modified kappa per butir</li><li>S-CVI/Ave dan S-CVI/UA untuk skala</li><li>Banyak dipakai di literatur internasional, terutama kesehatan</li></ul>
+            <button type="button" class="button button-primary" data-method="cvi">Hitung CVI <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+        <p class="method-tip"><b>Belum yakin?</b> Ikuti indeks yang diminta pembimbing atau yang lazim di jurnal tujuanmu. Tentukan sebelum data dikumpulkan, karena skala pada lembar penilaian ahli bergantung pada pilihan ini. Hindari menghitung keduanya lalu melaporkan yang hasilnya lebih baik. <button type="button" class="link-btn" data-goto="petunjuk">Baca panduan memilih</button></p>
+      </section>
+
+      <div id="method-bar" class="method-bar" hidden>
+        <span>Indeks yang dihitung: <strong id="method-name">-</strong></span>
+        <button type="button" id="change-method" class="button button-small button-outline">Ganti indeks</button>
+      </div>
+
+      <div class="workspace" id="workspace" hidden>
         <aside class="sidebar">
           <section class="panel input-panel">
             <div class="section-label">01 / DATA INPUT</div>
@@ -79,14 +109,15 @@
               <label>Skor minimum <input id="min-score" type="number" value="1" step="1"></label>
               <label>Skor maksimum <input id="max-score" type="number" value="4" step="1"></label>
             </div>
-            <label>Rating dianggap relevan (≥) <input id="cvi-cutoff" type="number" value="3" step="1"></label>
-            <label>Confidence interval Aiken’s V
+            <label data-only="cvi">Rating dianggap relevan (≥) <input id="cvi-cutoff" type="number" value="3" step="1"></label>
+            <label data-only="aiken">Confidence interval Aiken’s V
               <select id="conf"><option value="0.90">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select>
             </label>
-            <label>Alpha untuk p-value Aiken
+            <label data-only="aiken">Alpha untuk p-value Aiken
               <select id="alpha"><option value="0.10">0,10</option><option value="0.05" selected>0,05</option><option value="0.01">0,01</option></select>
             </label>
-            <div class="mini-note">Default CVI klasik: relevansi dinilai pada skala 1–4 dan rating 3–4 digolongkan relevan. Jika diubah, keputusan mengikuti parameter pengguna.</div>
+            <div class="mini-note" data-only="cvi">Default CVI klasik: relevansi dinilai pada skala 1–4 dan rating 3–4 digolongkan relevan. Jika diubah, keputusan mengikuti parameter pengguna.</div>
+            <div class="mini-note" data-only="aiken">Isi skor minimum dan maksimum sesuai skala pada lembar penilaian ahli, misalnya 1 sampai 5. Aiken’s V memakai seluruh rentang skor, jadi tidak perlu batas rating relevan.</div>
             <button id="analyze" type="button" class="button button-primary button-block button-analyze">Hitung validitas <span aria-hidden="true">→</span></button>
           </section>
         </aside>
@@ -100,15 +131,16 @@
           <section id="data-status" class="empty-card" aria-live="polite"><span class="empty-icon">▦</span><h2>Belum ada data</h2><p>Upload template Excel atau pilih Input manual, lalu klik <strong>Hitung validitas</strong>.</p></section>
           <section id="results" hidden>
             <div class="result-divider"></div>
-            <div class="output-heading"><div class="section-label">03 / HASIL ANALISIS</div><h2>Hasil analisis</h2><p>Ringkasan skala dan hasil per item. Semua indeks dan parameter dapat diekspor ke Excel.</p></div>
+            <div class="output-heading"><div class="section-label">03 / HASIL ANALISIS</div><h2>Hasil analisis: <span id="result-method">-</span></h2><p>Ringkasan dan hasil per item untuk indeks yang dipilih. Semua hasil dan pengaturan dapat diekspor ke Excel.</p></div>
             <div class="metrics" id="metrics"></div>
-            <section class="panel result-panel"><div class="panel-heading"><div><h2>Ringkasan skala</h2><p>S-CVI/Ave adalah indeks utama; S-CVI/UA merupakan indeks tambahan.</p></div></div><div class="scroll-table"><table class="result-table" id="scale-table"></table></div><div class="subtle-note" id="scale-notes"></div></section>
-            <section class="panel result-panel"><div class="panel-heading"><div><h2>Hasil per item</h2><p>I-CVI, kappa, Aiken’s V, confidence interval dan right-tail p-value.</p></div><div class="table-toolbar"><label class="searchbox"><span>⌕</span><input type="search" id="item-search" placeholder="Cari item..." aria-label="Cari item hasil"></label><select id="page-size" aria-label="Jumlah baris per halaman"><option value="10">10 baris</option><option value="25">25 baris</option><option value="50">50 baris</option><option value="100">100 baris</option></select></div></div><div class="scroll-table"><table class="result-table item-table" id="item-table"></table></div><div id="pagination" class="pagination"></div><div class="subtle-note">I-CVI ≥ 0,78 dengan minimal 3 ahli digunakan untuk label item. Nilai p Aiken bersifat informasi inferensial pendukung, bukan cutoff universal validitas.</div></section>
-            <details class="panel details-panel"><summary>Statistik lanjutan per item <span class="disclosure-icon">⌄</span></summary><p class="helper">Missing rating, probabilitas peluang (Pc), universal agreement dan metode p-value Aiken.</p><div class="scroll-table"><table class="result-table" id="advanced-table"></table></div></details>
+            <section class="panel result-panel"><div class="panel-heading"><div><h2>Ringkasan skala</h2><p data-only="cvi">S-CVI/Ave adalah indeks utama; S-CVI/UA merupakan indeks tambahan.</p><p data-only="aiken">Ringkasan V antar-item bersifat deskriptif; Aiken (1985) tidak menetapkan indeks V tingkat skala.</p></div></div><div class="scroll-table"><table class="result-table" id="scale-table"></table></div><div class="subtle-note" id="scale-notes"></div></section>
+            <section class="panel result-panel"><div class="panel-heading"><div><h2>Hasil per item</h2><p data-only="cvi">I-CVI, modified kappa, dan status I-CVI per item.</p><p data-only="aiken">Aiken’s V, confidence interval, dan right-tail p-value per item.</p></div><div class="table-toolbar"><label class="searchbox"><span>⌕</span><input type="search" id="item-search" placeholder="Cari item..." aria-label="Cari item hasil"></label><select id="page-size" aria-label="Jumlah baris per halaman"><option value="10">10 baris</option><option value="25">25 baris</option><option value="50">50 baris</option><option value="100">100 baris</option></select></div></div><div class="scroll-table"><table class="result-table item-table" id="item-table"></table></div><div id="pagination" class="pagination"></div><div class="subtle-note" data-only="cvi">I-CVI ≥ 0,78 dengan minimal 3 ahli digunakan untuk label item (Polit, Beck, &amp; Owen, 2007).</div><div class="subtle-note" data-only="aiken">Tidak ada cutoff V universal. Nilai p Aiken bersifat informasi inferensial pendukung, bukan penentu valid atau tidaknya item.</div></section>
+            <details class="panel details-panel"><summary>Statistik lanjutan per item <span class="disclosure-icon">⌄</span></summary><p class="helper" data-only="cvi">Missing rating, probabilitas peluang (Pc), dan universal agreement.</p><p class="helper" data-only="aiken">Missing rating, jumlah s (Σs), penyebut n(c − 1), dan metode p-value Aiken.</p><div class="scroll-table"><table class="result-table" id="advanced-table"></table></div></details>
             <section class="panel result-panel"><h2>Interpretasi berbasis aturan</h2><p id="interpretation" class="interpretation"></p></section>
+            <details class="panel details-panel" id="compare-panel"><summary><span id="compare-title">Belajar: bandingkan dengan indeks lain</span> <span class="disclosure-icon">⌄</span></summary><p class="helper" id="compare-note"></p><div class="scroll-table"><table class="result-table" id="compare-table"></table></div></details>
             <section class="panel result-panel"><div class="panel-heading"><div><h2>Draft Methods & Results</h2><p>Draf otomatis dapat disalin dan disesuaikan dengan konteks penelitian.</p></div><label class="language-picker">Bahasa <select id="report-language"><option value="id">Indonesia</option><option value="en">English</option></select></label></div><label for="methods-text" id="methods-label" class="report-label">Metode (Bahasa Indonesia)</label><textarea id="methods-text" class="report-box" readonly></textarea><button type="button" class="button button-small button-soft copy-btn" data-copy="methods-text">Salin metode</button><div class="report-rule"></div><label for="results-text" id="results-label" class="report-label">Hasil (Bahasa Indonesia)</label><textarea id="results-text" class="report-box" readonly></textarea><button type="button" class="button button-small button-soft copy-btn" data-copy="results-text">Salin hasil</button></section>
             <details class="panel details-panel"><summary>Kriteria & dasar referensi <span class="disclosure-icon">⌄</span></summary><div class="scroll-table"><table class="result-table" id="criteria-table"></table></div></details>
-            <div class="download-panel"><div><strong>Hasil siap diekspor</strong><p>Excel berisi indeks item, ringkasan skala, tabel publikasi, draft laporan, pemeriksaan data, data input, serta referensi.</p></div><div class="download-actions"><button type="button" id="download-csv" class="button button-soft">↓ CSV hasil item</button><button type="button" id="download-results" class="button button-success">↓ Download Excel lengkap</button></div></div>
+            <div class="download-panel"><div><strong>Hasil siap diekspor</strong><p>Excel berisi hasil item, ringkasan, tabel publikasi, draft laporan, pengaturan, pemeriksaan data, data input, dan referensi untuk indeks yang dipilih.</p></div><div class="download-actions"><button type="button" id="download-csv" class="button button-soft">↓ CSV hasil item</button><button type="button" id="download-results" class="button button-success">↓ Download Excel lengkap</button></div></div>
           </section>
         </div>
       </div>
@@ -116,7 +148,7 @@
 
     <section id="tab-petunjuk" class="tab-page page-wrap reading-page" hidden>
       <div class="page-intro"><span class="section-label">PANDUAN</span><h1>Petunjuk & Interpretasi</h1><p>Memahami setiap indeks validitas isi dan batasan interpretasinya.</p></div>
-      <div class="panel article-panel"><h2>1. I-CVI dan modified kappa</h2><p><strong>I-CVI</strong> adalah proporsi ahli yang menilai suatu item relevan. Pada pengaturan standar 1–4, skor 3 atau 4 dikategorikan relevan. Aplikasi memakai I-CVI ≥ 0,78 dengan sedikitnya 3 ahli sebagai kriteria keputusan (Polit, Beck, & Owen, 2007).</p><p><strong>Modified kappa (k*)</strong> mengoreksi proporsi kesepakatan terhadap peluang kesepakatan kebetulan. Kategori yang dipakai: Fair (0,40–0,59), Good (0,60–0,74), Excellent (&gt; 0,74); nilai &lt; 0,40 diberi label deskriptif di bawah Fair.</p><h2>2. Scale-level CVI</h2><p><strong>S-CVI/Ave</strong> adalah rerata I-CVI antar-item, dengan kriteria utama ≥ 0,90 (Polit & Beck, 2006). <strong>S-CVI/UA</strong> adalah proporsi item yang memperoleh kesepakatan universal, ditampilkan sebagai indeks tambahan karena sensitif terhadap banyaknya ahli.</p><p>Jika ada rating kosong, I-CVI dan Aiken’s V dihitung dari rating yang tersedia, sedangkan universal agreement item tersebut tidak dievaluasi.</p><h2>3. Aiken’s V</h2><p><strong>Aiken’s V</strong> berada pada rentang 0–1. Semakin besar V, semakin dekat rata-rata rating ahli dengan skor maksimum. Confidence interval dihitung dengan score method Penfield & Giacobbi (2004). Tidak ada cutoff V atau batas bawah CI universal yang diterapkan.</p><p><strong>Right-tail p-value</strong> menurut Aiken (1985) dihitung secara exact untuk jumlah ahli ≤ 25 dan menggunakan pendekatan normal untuk lebih dari 25 ahli. P-value bukan label item valid atau tidak valid.</p><div class="info-note"><strong>Catatan metodologis</strong><p>Indeks kuantitatif hanya merupakan salah satu sumber bukti validitas isi. Pertimbangkan pula definisi konstruk, cakupan domain, komentar kualitatif ahli, dan bukti validitas lain.</p></div><h2>4. Impor dan ekspor file</h2><p>Unggah file <code>.xlsx</code>, <code>.csv</code>, atau <code>.tsv</code>. Dua kolom pertama berisi kode item dan teks item, sedangkan kolom ketiga dan seterusnya berisi skor ahli. File Excel .xls lama perlu disimpan ulang sebagai .xlsx. Data dihitung lokal di browser dan tidak dikirim ke server.</p></div>
+      <div class="panel article-panel"><h2 id="memilih">1. Memilih indeks: Aiken’s V atau CVI</h2><p>Kedua indeks memakai data yang sama, yaitu rating panel ahli untuk setiap butir, tetapi meringkasnya dengan cara berbeda.</p><p><strong>Aiken’s V</strong> memakai seluruh rentang skor. Rating 4 dihitung lebih tinggi daripada rating 3, sehingga V peka terhadap seberapa kuat ahli menilai sebuah butir. Indeks ini cocok untuk skala penilaian bertingkat dengan jumlah kategori berapa pun, misalnya 1 sampai 5, dan banyak dipakai dalam penelitian psikologi di Indonesia.</p><p><strong>CVI</strong> mengubah rating menjadi dua kategori: relevan atau tidak relevan. Pendekatan klasiknya memakai skala relevansi 1 sampai 4, dengan rating 3 dan 4 dianggap relevan. CVI menyediakan indeks per butir (I-CVI dan modified kappa) dan per skala (S-CVI/Ave dan S-CVI/UA), dan banyak dipakai di literatur internasional, terutama bidang keperawatan dan kesehatan.</p><table class="choice-table"><thead><tr><th>Aspek</th><th>Aiken’s V</th><th>CVI</th></tr></thead><tbody><tr><td>Skala rating</td><td>Bertingkat, jumlah kategori bebas</td><td>Relevansi, klasiknya 1 sampai 4</td></tr><tr><td>Cara meringkas</td><td>Memakai seluruh rentang skor</td><td>Relevan atau tidak relevan</td></tr><tr><td>Output utama</td><td>V, confidence interval, p-value</td><td>I-CVI, modified kappa, S-CVI/Ave, S-CVI/UA</td></tr><tr><td>Kriteria</td><td>Tanpa cutoff universal</td><td>I-CVI ≥ 0,78; S-CVI/Ave ≥ 0,90</td></tr></tbody></table><div class="info-note"><strong>Tentukan sebelum mengumpulkan data</strong><p>Pilihan indeks memengaruhi skala pada lembar penilaian ahli. Jika ragu, ikuti indeks yang diminta pembimbing atau yang lazim di jurnal tujuan. Hindari menghitung keduanya lalu melaporkan yang hasilnya lebih baik. Panel perbandingan di halaman hasil disediakan untuk belajar, bukan untuk dilaporkan.</p></div><h2>2. I-CVI dan modified kappa</h2><p><strong>I-CVI</strong> adalah proporsi ahli yang menilai suatu item relevan. Pada pengaturan standar 1–4, skor 3 atau 4 dikategorikan relevan. Aplikasi memakai I-CVI ≥ 0,78 dengan sedikitnya 3 ahli sebagai kriteria keputusan (Polit, Beck, & Owen, 2007).</p><p><strong>Modified kappa (k*)</strong> mengoreksi proporsi kesepakatan terhadap peluang kesepakatan kebetulan. Kategori yang dipakai: Fair (0,40–0,59), Good (0,60–0,74), Excellent (&gt; 0,74); nilai &lt; 0,40 diberi label deskriptif di bawah Fair.</p><h2>3. Scale-level CVI</h2><p><strong>S-CVI/Ave</strong> adalah rerata I-CVI antar-item, dengan kriteria utama ≥ 0,90 (Polit & Beck, 2006). <strong>S-CVI/UA</strong> adalah proporsi item yang memperoleh kesepakatan universal, ditampilkan sebagai indeks tambahan karena sensitif terhadap banyaknya ahli.</p><p>Jika ada rating kosong, I-CVI dan Aiken’s V dihitung dari rating yang tersedia, sedangkan universal agreement item tersebut tidak dievaluasi.</p><h2>4. Aiken’s V</h2><p><strong>Aiken’s V</strong> berada pada rentang 0–1. Semakin besar V, semakin dekat rata-rata rating ahli dengan skor maksimum. Confidence interval dihitung dengan score method Penfield & Giacobbi (2004). Tidak ada cutoff V atau batas bawah CI universal yang diterapkan.</p><p><strong>Right-tail p-value</strong> menurut Aiken (1985) dihitung secara exact untuk jumlah ahli ≤ 25 dan menggunakan pendekatan normal untuk lebih dari 25 ahli. P-value bukan label item valid atau tidak valid.</p><div class="info-note"><strong>Catatan metodologis</strong><p>Indeks kuantitatif hanya merupakan salah satu sumber bukti validitas isi. Pertimbangkan pula definisi konstruk, cakupan domain, komentar kualitatif ahli, dan bukti validitas lain.</p></div><h2>5. Impor dan ekspor file</h2><p>Unggah file <code>.xlsx</code>, <code>.csv</code>, atau <code>.tsv</code>. Dua kolom pertama berisi kode item dan teks item, sedangkan kolom ketiga dan seterusnya berisi skor ahli. File Excel .xls lama perlu disimpan ulang sebagai .xlsx. Data dihitung lokal di browser dan tidak dikirim ke server.</p></div>
     </section>
 
     <section id="tab-referensi" class="tab-page page-wrap reading-page" hidden>
@@ -305,9 +337,12 @@ const example=()=>({headers:['Item','Item_Text','Expert_1','Expert_2','Expert_3'
  ['I1','Pernyataan contoh 1',4,4,3,4,4],['I2','Pernyataan contoh 2',4,3,4,4,3],['I3','Pernyataan contoh 3',3,3,4,3,4],['I4','Pernyataan contoh 4',3,2,3,3,3],
  ['I5','Pernyataan contoh 5',4,4,4,4,4],['I6','Pernyataan contoh 6',4,4,3,4,4],['I7','Pernyataan contoh 7',3,3,4,4,3],['I8','Pernyataan contoh 8',4,4,4,4,4]]});
 function blankData(nItems,nExperts){return {headers:['Item','Item_Text',...Array.from({length:nExperts},(_,i)=>`Expert_${i+1}`)],rows:Array.from({length:nItems},(_,i)=>[`I${i+1}`,`Item ${i+1}`,...Array(nExperts).fill('')])};}
-const state={data:null,source:'upload',result:null,page:0,pageSize:10,search:'',toastTimer:null};
+const state={data:null,source:'upload',method:null,result:null,page:0,pageSize:10,search:'',toastTimer:null};
+const METHOD_NAME={aiken:'Aiken’s V',cvi:'CVI (I-CVI, S-CVI, modified kappa)'};
+const METHOD_SHORT={aiken:'Aiken’s V',cvi:'CVI'};
+const REF_KEYS={aiken:[0,1,5,6],cvi:[2,3,4]};
 function toast(message){const el=$('toast');el.textContent=message;el.hidden=false;clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.hidden=true,4000);}
-function currentSettings(){return{min:Number($('min-score').value),max:Number($('max-score').value),cutoff:Number($('cvi-cutoff').value),conf:Number($('conf').value),alpha:Number($('alpha').value)};}
+function currentSettings(){return{method:state.method||'cvi',min:Number($('min-score').value),max:Number($('max-score').value),cutoff:Number($('cvi-cutoff').value),conf:Number($('conf').value),alpha:Number($('alpha').value)};}
 function sourceMode(mode){
  state.source=mode;$('source-upload').classList.toggle('active',mode==='upload');$('source-manual').classList.toggle('active',mode==='manual');
  $('source-upload').setAttribute('aria-pressed',mode==='upload');$('source-manual').setAttribute('aria-pressed',mode==='manual');
@@ -332,12 +367,12 @@ function addItem(){if(!state.data)return;if(state.data.rows.length>=300){toast('
 function addExpert(){if(!state.data)return;const d=state.data;if(d.headers.length>=52){toast('Maksimal 50 kolom ahli untuk editor manual.');return;}let n=1;while(d.headers.includes('Expert_'+n))n++;d.headers.push('Expert_'+n);d.rows.forEach(r=>r.push(''));$('n-experts').value=d.headers.length-2;clearResult();showEditor();updateCheck();}
 const issue=(type,item='',expert='',value='',message='')=>({Type:type,Item:String(item),Expert:String(expert),Value:String(value),Message:message});
 function inspectData(dataset,settings){
- const errors=[],warnings=[],s=settings,d=dataset;
+ const errors=[],warnings=[],s=settings,d=dataset,cviMode=s.method!=='aiken';
  if(!d||!d.rows||!d.rows.length){errors.push(issue('Error','','','','Data kosong atau tidak dapat dibaca.'));return{valid:false,errors,warnings,nItems:0,nExperts:0,missing:0,clean:null};}
  if(d.headers.length<3){errors.push(issue('Error','','','','Minimal diperlukan kolom Item, Item_Text, dan satu kolom Expert.'));return{valid:false,errors,warnings,nItems:d.rows.length,nExperts:0,missing:0,clean:null};}
  if(![s.min,s.max].every(Number.isFinite)||s.max<=s.min)errors.push(issue('Error','','','','Skor maksimum harus lebih besar daripada skor minimum.'));
- if(!Number.isFinite(s.cutoff)||s.cutoff<s.min||s.cutoff>s.max)errors.push(issue('Error','','','','Cutoff relevansi CVI harus berada di dalam rentang skor.'));
- if(![s.min,s.max,s.cutoff].every(Number.isInteger))errors.push(issue('Error','','','','Skor minimum, maksimum, dan cutoff relevansi harus berupa bilangan bulat.'));
+ if(cviMode&&(!Number.isFinite(s.cutoff)||s.cutoff<s.min||s.cutoff>s.max))errors.push(issue('Error','','','','Cutoff relevansi CVI harus berada di dalam rentang skor.'));
+ if(![s.min,s.max,...(cviMode?[s.cutoff]:[])].every(Number.isInteger))errors.push(issue('Error','','','',cviMode?'Skor minimum, maksimum, dan cutoff relevansi harus berupa bilangan bulat.':'Skor minimum dan maksimum harus berupa bilangan bulat.'));
  const experts=d.headers.slice(2).map(x=>String(x??''));
  if(experts.some(x=>!x.trim()))errors.push(issue('Error','','','','Semua kolom ahli harus memiliki nama.'));
  if(new Set(experts).size<experts.length)errors.push(issue('Error','','','','Nama kolom ahli harus unik.'));
@@ -357,10 +392,10 @@ function inspectData(dataset,settings){
   });
   const nMissing=scores.filter(x=>x===null).length, nObserved=scores.filter(x=>x!==null).length;
   if(nObserved===0)errors.push(issue('Error',id,'','','Tidak ada rating ahli pada item ini.'));
-  else if(nMissing)warnings.push(issue('Warning',id,'','',`${nMissing} rating kosong; I-CVI/Aiken dihitung dari rating yang tersedia dan S-CVI/UA item ini tidak dihitung.`));
+  else if(nMissing)warnings.push(issue('Warning',id,'','',cviMode?`${nMissing} rating kosong; I-CVI dihitung dari rating yang tersedia dan S-CVI/UA item ini tidak dihitung.`:`${nMissing} rating kosong; Aiken’s V item ini dihitung dari rating yang tersedia.`));
   return{Item:id,Item_Text:String(row[1]??''),scores,missing:nMissing};
  });
- if(experts.length<3)warnings.push(issue('Warning','','','','Panel memiliki kurang dari 3 ahli. Indeks tetap dihitung, tetapi keputusan I-CVI tidak diberikan berdasarkan Polit, Beck, & Owen (2007).'));
+ if(cviMode&&experts.length<3)warnings.push(issue('Warning','','','','Panel memiliki kurang dari 3 ahli. Indeks tetap dihitung, tetapi keputusan I-CVI tidak diberikan berdasarkan Polit, Beck, & Owen (2007).'));
  return{valid:errors.length===0,errors,warnings,nItems:d.rows.length,nExperts:experts.length,missing,clean,expertNames:experts};
 }
 function updateCheck(){
@@ -384,58 +419,79 @@ function aikenP(S,n,k){
  if(!prob){prob=[1];for(let i=0;i<n;i++){const next=Array(prob.length+k).fill(0);for(let a=0;a<prob.length;a++)for(let b=0;b<=k;b++)next[a+b]+=prob[a]/(k+1);prob=next;}distributionCache.set(key,prob);}
  let p=0;for(let i=S;i<prob.length;i++)p+=prob[i];return{p:clamp(p,0,1),method:'Exact right-tail'};
 }
+function validCutoff(s){return Number.isInteger(s.cutoff)&&s.cutoff>=s.min&&s.cutoff<=s.max;}
 function evaluateData(dataset,s){
  const check=inspectData(dataset,s);if(!check.valid)throw new Error(check.errors.slice(0,3).map(e=>e.Message).join(' ')+(check.errors.length>3?` (${check.errors.length-3} error lain)` :''));
- const classical=s.min===1&&s.max===4&&s.cutoff===3;
+ const m=s.method==='aiken'?'aiken':'cvi',cviOn=m==='cvi'||validCutoff(s);
+ const classical=s.min===1&&s.max===4&&s.cutoff===3,conf=Math.round(s.conf*100),alpha=s.alpha.toFixed(2);
  const item=check.clean.map((r)=>{
-  const x=r.scores.filter(v=>v!==null),n=x.length,agree=x.filter(v=>v>=s.cutoff).length,iCvi=agree/n;
-  const pc=choose(n,agree)*Math.pow(.5,n),kappa=Math.abs(1-pc)<1e-12?null:(iCvi-pc)/(1-pc);
+  const x=r.scores.filter(v=>v!==null),n=x.length;
   const S=x.reduce((sum,v)=>sum+v-s.min,0),v=S/(n*(s.max-s.min)),ci=aikenCI(v,n,s.max-s.min,s.conf),p=aikenP(S,n,s.max-s.min);
-  return{
-   Item:r.Item,Item_Text:r.Item_Text,N_Experts:n,Missing_Ratings:check.nExperts-n,Mean_Rating:mean(x),Agree_n:agree,I_CVI:iCvi,Pc_Chance:pc,
-   Modified_Kappa:kappa,Kappa_Evaluation:n<3?'Belum dievaluasi (< 3 ahli)':kappaEval(kappa),CVI_Status:n<3?'Belum dievaluasi (< 3 ahli)':iCvi>=.78?'Memenuhi I-CVI':'Perlu review',
-   Universal_Agreement:n===check.nExperts?agree===n:null,Aiken_V:v,Aiken_CI_Lower:ci[0],Aiken_CI_Upper:ci[1],Aiken_p:p.p,Aiken_p_Method:p.method,
-   Aiken_p_Note:p.p<s.alpha?`p < ${s.alpha.toFixed(2)}`:`p >= ${s.alpha.toFixed(2)}`,
-   CVI_Criterion:'I-CVI >= .78 dengan >= 3 ahli',CVI_Reference:'Polit, Beck, & Owen (2007)',
-   Kappa_Reference:'Polit, Beck, & Owen (2007); evaluation categories draw on Cicchetti & Sparrow (1981) and Fleiss (1981)',
-   Aiken_Reference:'Aiken (1985); CI: Penfield & Giacobbi (2004). No universal V/lower-CI cutoff applied.'
-  };
+  const row={Item:r.Item,Item_Text:r.Item_Text,N_Experts:n,Missing_Ratings:check.nExperts-n,Mean_Rating:mean(x)};
+  if(cviOn){
+   const agree=x.filter(v=>v>=s.cutoff).length,iCvi=agree/n,pc=choose(n,agree)*Math.pow(.5,n),kappa=Math.abs(1-pc)<1e-12?null:(iCvi-pc)/(1-pc);
+   Object.assign(row,{Agree_n:agree,I_CVI:iCvi,Pc_Chance:pc,Modified_Kappa:kappa,Kappa_Evaluation:n<3?'Belum dievaluasi (< 3 ahli)':kappaEval(kappa),CVI_Status:n<3?'Belum dievaluasi (< 3 ahli)':iCvi>=.78?'Memenuhi I-CVI':'Perlu review',
+    Universal_Agreement:n===check.nExperts?agree===n:null,CVI_Criterion:'I-CVI >= .78 dengan >= 3 ahli',CVI_Reference:'Polit, Beck, & Owen (2007)',
+    Kappa_Reference:'Polit, Beck, & Owen (2007); evaluation categories draw on Cicchetti & Sparrow (1981) and Fleiss (1981)'});
+  }
+  return Object.assign(row,{Aiken_S:S,Aiken_Denominator:n*(s.max-s.min),Aiken_V:v,Aiken_CI_Lower:ci[0],Aiken_CI_Upper:ci[1],Aiken_p:p.p,Aiken_p_Method:p.method,
+   Aiken_p_Note:p.p<s.alpha?`p < ${alpha}`:`p >= ${alpha}`,Aiken_Reference:'Aiken (1985); CI: Penfield & Giacobbi (2004). No universal V/lower-CI cutoff applied.'});
  });
- const cv=item.map(i=>i.I_CVI),ua=item.map(i=>i.Universal_Agreement).filter(v=>v!==null),vs=item.map(i=>i.Aiken_V);
- const ave=mean(cv),uaVal=ua.length?ua.filter(Boolean).length/ua.length:null,vMean=mean(vs),vMin=Math.min(...vs),vMax=Math.max(...vs);
- const cviPass=item.filter(i=>i.CVI_Status==='Memenuhi I-CVI').length,cviEvaluable=item.filter(i=>i.CVI_Status!=='Belum dievaluasi (< 3 ahli)').length;
- const kappaExcellent=item.filter(i=>i.Kappa_Evaluation==='Excellent').length,pLow=item.filter(i=>i.Aiken_p<s.alpha).length;
- const scale=[
+ const vs=item.map(i=>i.Aiken_V),vMean=mean(vs),vMin=Math.min(...vs),vMax=Math.max(...vs),pLow=item.filter(i=>i.Aiken_p<s.alpha).length;
+ const low=item.reduce((a,b)=>b.Aiken_V<a.Aiken_V?b:a,item[0]);
+ let ave=null,uaVal=null,uaN=0,cviPass=0,cviEvaluable=0,kappaExcellent=0;
+ if(cviOn){
+  const cv=item.map(i=>i.I_CVI),ua=item.map(i=>i.Universal_Agreement).filter(v=>v!==null);
+  ave=mean(cv);uaN=ua.length;uaVal=ua.length?ua.filter(Boolean).length/ua.length:null;
+  cviPass=item.filter(i=>i.CVI_Status==='Memenuhi I-CVI').length;cviEvaluable=item.filter(i=>i.CVI_Status!=='Belum dievaluasi (< 3 ahli)').length;
+  kappaExcellent=item.filter(i=>i.Kappa_Evaluation==='Excellent').length;
+ }
+ const scale=m==='cvi'?[
   {Metric:'S-CVI/Ave (utama)',Value:ave,Criterion:'>= 0.90',Decision:ave>=.90?'Memenuhi kriteria':'Belum memenuhi',Reference_or_Note:'Polit & Beck (2006) membahas .90 sebagai standar average congruity (mengacu Waltz et al., 2005).'},
-  {Metric:'S-CVI/UA (tambahan)',Value:uaVal,Criterion:'>= 0.80 (kriteria tambahan)',Decision:uaVal===null?'Tidak dapat dihitung':uaVal>=.80?'Memenuhi kriteria tambahan':'Belum memenuhi kriteria tambahan',Reference_or_Note:`Polit & Beck (2006) membahas .80 sebagai standar tradisional/masuk akal untuk S-CVI/UA. Dihitung hanya dari ${ua.length} item dengan rating lengkap.`},
+  {Metric:'S-CVI/UA (tambahan)',Value:uaVal,Criterion:'>= 0.80 (kriteria tambahan)',Decision:uaVal===null?'Tidak dapat dihitung':uaVal>=.80?'Memenuhi kriteria tambahan':'Belum memenuhi kriteria tambahan',Reference_or_Note:`Polit & Beck (2006) membahas .80 sebagai standar tradisional/masuk akal untuk S-CVI/UA. Dihitung hanya dari ${uaN} item dengan rating lengkap.`}
+ ]:[
   {Metric:"Mean Aiken's V antar-item",Value:vMean,Criterion:'Tidak ada cutoff universal yang diterapkan',Decision:'Deskriptif saja',Reference_or_Note:'Rerata deskriptif V item; bukan cutoff atau indeks scale-level universal dari Aiken (1985).'},
-  {Metric:"Minimum Aiken's V item",Value:vMin,Criterion:'Deskriptif',Decision:'Deskriptif saja',Reference_or_Note:'Ringkasan deskriptif V item.'},
+  {Metric:"Minimum Aiken's V item",Value:vMin,Criterion:'Deskriptif',Decision:'Deskriptif saja',Reference_or_Note:`Item dengan V terendah: ${low.Item}.`},
   {Metric:"Maximum Aiken's V item",Value:vMax,Criterion:'Deskriptif',Decision:'Deskriptif saja',Reference_or_Note:'Ringkasan deskriptif V item.'}
  ];
  const basis=classical?'Rating 3–4 pada skala relevansi 1–4 dikategorikan relevan (Polit, Beck, & Owen, 2007).':`Rating ≥ ${s.cutoff} dikategorikan relevan berdasarkan pengaturan pengguna, bukan cutoff rating CVI klasik Polit, Beck, & Owen (2007).`;
- const interpretation=`S-CVI/Ave = ${fmt(ave)} (${ave>=.90?'memenuhi kriteria':'belum memenuhi kriteria'} ≥ 0.90; Polit & Beck, 2006). ${cviPass} dari ${cviEvaluable} item yang dapat dievaluasi memenuhi I-CVI ≥ 0.78 (Polit, Beck, & Owen, 2007). ${kappaExcellent} item memiliki modified kappa kategori Excellent (> 0.74). ${basis} Aiken’s V dilaporkan sebagai point estimate beserta ${Math.round(s.conf*100)}% confidence interval; tidak ada cutoff V atau lower CI universal yang digunakan. ${pLow} dari ${item.length} item mempunyai right-tail p-value < ${s.alpha.toFixed(2)} sebagai informasi inferensial pendukung, bukan penentu validitas. ${check.missing?`Terdapat ${check.missing} rating kosong sehingga denominator per item dapat berbeda. `:''}Kriteria ini menunjukkan kecukupan bukti kuantitatif validitas isi menurut aturan yang dinyatakan, bukan validitas instrumen secara keseluruhan.`;
+ const missingID=check.missing?`Terdapat ${check.missing} rating kosong sehingga denominator per item dapat berbeda. `:'';
+ const lowCI=`${conf}% CI [${fmt(low.Aiken_CI_Lower)}, ${fmt(low.Aiken_CI_Upper)}]`;
+ const interpretation=m==='cvi'
+  ?`S-CVI/Ave = ${fmt(ave)} (${ave>=.90?'memenuhi kriteria':'belum memenuhi kriteria'} ≥ 0.90; Polit & Beck, 2006). ${cviPass} dari ${cviEvaluable} item yang dapat dievaluasi memenuhi I-CVI ≥ 0.78 (Polit, Beck, & Owen, 2007). ${kappaExcellent} item memiliki modified kappa kategori Excellent (> 0.74). ${basis} ${uaVal!==null?`S-CVI/UA = ${fmt(uaVal)} dilaporkan sebagai indeks tambahan. `:''}${missingID}Kriteria ini menunjukkan kecukupan bukti kuantitatif validitas isi menurut aturan yang dinyatakan, bukan validitas instrumen secara keseluruhan.`
+  :`Aiken’s V antar-item berkisar dari ${fmt(vMin)} hingga ${fmt(vMax)} (rerata = ${fmt(vMean)}) pada skala ${s.min}–${s.max} dengan ${check.nExperts} ahli. Item dengan V terendah adalah ${low.Item} (V = ${fmt(low.Aiken_V)}, ${lowCI}). Setiap V dilaporkan sebagai point estimate beserta ${conf}% confidence interval (Penfield & Giacobbi, 2004); tidak ada cutoff V atau lower CI universal yang digunakan. ${pLow} dari ${item.length} item mempunyai right-tail p-value < ${alpha} (Aiken, 1985) sebagai informasi inferensial pendukung, bukan penentu validitas. ${missingID}Ringkasan ini merupakan bukti kuantitatif validitas isi, bukan bukti validitas instrumen secara keseluruhan.`;
  const criteria=[
- ['Kategorisasi relevansi untuk CVI',classical?'Rating 3–4 pada skala 1–4 = relevan':`Rating >= ${s.cutoff} = relevan`,classical?'Polit, Beck, & Owen (2007)':'Pengaturan pengguna; bukan cutoff rating referensi CVI klasik'],
- ['I-CVI','I-CVI >= .78; minimal 3 ahli untuk keputusan app','Polit, Beck, & Owen (2007)'],
- ['Modified kappa (k*)','Pc = C(N,A) x .5^N; k* = (I-CVI - Pc)/(1 - Pc)','Polit, Beck, & Owen (2007)'],
- ['Kategori modified kappa','Fair .40–.59; Good .60–.74; Excellent > .74; < .40 di bawah Fair','Polit, Beck, & Owen (2007), guideline Cicchetti & Sparrow (1981) dan Fleiss (1981)'],
- ['S-CVI/Ave','S-CVI/Ave >= .90 (hasil skala utama)','Polit & Beck (2006), mengacu Waltz et al. (2005)'],
- ['S-CVI/UA','S-CVI/UA >= .80 sebagai indeks tambahan, hanya rating lengkap','Polit & Beck (2006); sensitif terhadap jumlah ahli'],
- ["Aiken's V point estimate",'Tidak memakai cutoff V universal','Aiken (1985) tidak menetapkan satu cutoff V untuk semua desain'],
- ["Aiken's V confidence interval",'Score method; tidak memakai lower-bound cutoff universal','Penfield & Giacobbi (2004)'],
- ['Aiken right-tail probability','p < alpha sebagai informasi inferensial tambahan','Aiken (1985)'],
- ['Alpha untuk p-value Aiken',`alpha = ${s.alpha.toFixed(2)}`,'Pilihan pengguna / konvensi inferensial; bukan cutoff validitas universal'],
- ["Ringkasan Aiken's V level skala",'Mean/rentang V antar-item; bukan keputusan validitas skala','Ringkasan deskriptif aplikasi']
- ].map(x=>({Component:x[0],Criterion_or_Use:x[1],Reference_or_Status:x[2]}));
- const report=buildReports({s,check,item,scale,ave,uaVal,vMean,vMin,vMax,cviPass,cviEvaluable,kappaExcellent,pLow,classical,basis,interpretation});
- return{item,scale,check,criteria,interpretation,report,stats:{ave,uaVal,vMean,vMin,vMax,cviPass,cviEvaluable,kappaExcellent,pLow,nItems:item.length,nExperts:check.nExperts}};
+ ['cvi','Kategorisasi relevansi untuk CVI',classical?'Rating 3–4 pada skala 1–4 = relevan':`Rating >= ${s.cutoff} = relevan`,classical?'Polit, Beck, & Owen (2007)':'Pengaturan pengguna; bukan cutoff rating referensi CVI klasik'],
+ ['cvi','I-CVI','I-CVI >= .78; minimal 3 ahli untuk keputusan app','Polit, Beck, & Owen (2007)'],
+ ['cvi','Modified kappa (k*)','Pc = C(N,A) x .5^N; k* = (I-CVI - Pc)/(1 - Pc)','Polit, Beck, & Owen (2007)'],
+ ['cvi','Kategori modified kappa','Fair .40–.59; Good .60–.74; Excellent > .74; < .40 di bawah Fair','Polit, Beck, & Owen (2007), guideline Cicchetti & Sparrow (1981) dan Fleiss (1981)'],
+ ['cvi','S-CVI/Ave','S-CVI/Ave >= .90 (hasil skala utama)','Polit & Beck (2006), mengacu Waltz et al. (2005)'],
+ ['cvi','S-CVI/UA','S-CVI/UA >= .80 sebagai indeks tambahan, hanya rating lengkap','Polit & Beck (2006); sensitif terhadap jumlah ahli'],
+ ['aiken',"Aiken's V point estimate",'V = sum(s) / [n(c - 1)], s = r - skor terendah; tidak memakai cutoff V universal','Aiken (1985) tidak menetapkan satu cutoff V untuk semua desain'],
+ ['aiken',"Aiken's V confidence interval",'Score method; tidak memakai lower-bound cutoff universal','Penfield & Giacobbi (2004)'],
+ ['aiken','Aiken right-tail probability','p < alpha sebagai informasi inferensial tambahan','Aiken (1985)'],
+ ['aiken','Alpha untuk p-value Aiken',`alpha = ${alpha}`,'Pilihan pengguna / konvensi inferensial; bukan cutoff validitas universal'],
+ ['aiken',"Ringkasan Aiken's V level skala",'Mean/rentang V antar-item; bukan keputusan validitas skala','Ringkasan deskriptif aplikasi']
+ ].filter(x=>x[0]===m).map(x=>({Component:x[1],Criterion_or_Use:x[2],Reference_or_Status:x[3]}));
+ const report=buildReports({m,s,check,item,ave,uaVal,vMean,vMin,vMax,low,cviPass,cviEvaluable,kappaExcellent,pLow,classical,interpretation});
+ return{method:m,cviOn,settings:Object.assign({},s),item,scale,check,criteria,interpretation,report,stats:{ave,uaVal,uaN,vMean,vMin,vMax,low,cviPass,cviEvaluable,kappaExcellent,pLow,nItems:item.length,nExperts:check.nExperts}};
 }
-function buildReports({s,check,item,ave,uaVal,vMean,vMin,vMax,cviPass,cviEvaluable,kappaExcellent,pLow,classical,interpretation}){
- const conf=Math.round(s.conf*100),alpha=s.alpha.toFixed(2);
- const methodID=`Validitas isi dievaluasi menggunakan rating relevansi dari panel ahli pada skala ordinal ${s.min} sampai ${s.max}. ${classical?'Rating 3 dan 4 dikategorikan relevan untuk Content Validity Index (CVI), mengikuti Polit, Beck, dan Owen (2007).':`Rating ${s.cutoff} atau lebih dikategorikan relevan berdasarkan ambang yang ditentukan pengguna.`} Item-level CVI (I-CVI) dihitung sebagai proporsi ahli yang menilai item relevan. Nilai I-CVI ≥ 0,78 dengan sedikitnya tiga ahli dianggap memenuhi kriteria Polit, Beck, dan Owen (2007). Scale-level CVI dengan pendekatan rata-rata (S-CVI/Ave) dihitung sebagai rerata I-CVI antar-item; 0,90 digunakan sebagai kriteria utama mengikuti Polit dan Beck (2006). S-CVI/UA dilaporkan sebagai indeks universal agreement tambahan. Modified kappa (k*) dihitung menggunakan Pc = C(N,A) × 0,5^N dan k* = (I-CVI − Pc)/(1 − Pc). Aiken’s V dihitung untuk setiap item disertai ${conf}% confidence interval menggunakan score method Penfield dan Giacobbi (2004). Tidak ada cutoff universal V maupun lower CI. Right-tail probability Aiken (1985) dilaporkan sebagai informasi inferensial tambahan dengan alpha ${alpha}.`;
- const resultID=`Analisis validitas isi mencakup ${item.length} item yang dinilai oleh maksimum ${check.nExperts} ahli. ${check.missing?`Terdapat ${check.missing} rating ahli yang kosong.`:'Tidak terdapat rating ahli yang kosong.'} Nilai S-CVI/Ave sebesar ${fmt(ave)}, ${ave>=.90?'memenuhi':'belum memenuhi'} kriteria 0,90. ${cviPass} dari ${cviEvaluable} item yang dapat dievaluasi memenuhi kriteria I-CVI 0,78. Modified kappa berada pada kategori Excellent untuk ${kappaExcellent} item. ${uaVal!==null?`Nilai S-CVI/UA adalah ${fmt(uaVal)}.`:'S-CVI/UA tidak dapat diringkas karena tidak ada item dengan rating lengkap.'} Nilai Aiken’s V antar-item berkisar dari ${fmt(vMin)} hingga ${fmt(vMax)} (rerata = ${fmt(vMean)}). ${pLow} dari ${item.length} item memiliki right-tail p-value di bawah ${alpha}; probabilitas ini bukan cutoff validitas universal.`;
- const methodEN=`Content validity was evaluated using expert relevance ratings on an ordered scale from ${s.min} to ${s.max}. ${classical?'Ratings of 3 and 4 were classified as relevant for the Content Validity Index (CVI), following Polit, Beck, and Owen (2007).':`Ratings of ${s.cutoff} or higher were classified as relevant using a user-specified threshold.`} Item-level CVI (I-CVI) was calculated as the proportion of experts rating each item as relevant; values ≥ .78 based on at least three experts were treated as meeting the criterion described by Polit, Beck, and Owen (2007). Scale-level CVI (S-CVI/Ave) was calculated as the mean I-CVI across items, using .90 as the primary criterion (Polit & Beck, 2006), while S-CVI/UA was reported as a supplementary universal-agreement index. Chance-corrected agreement was summarized using modified kappa (k*), with Pc = C(N,A) × .5^N and k* = (I-CVI − Pc)/(1 − Pc). Aiken's V was calculated for each item, together with ${conf}% score confidence intervals following Penfield and Giacobbi (2004). No universal V or lower-CI cutoff was imposed. Right-tail probabilities based on Aiken (1985) were reported as supplementary information using alpha = ${alpha}.`;
- const resultEN=`Content validity analysis included ${item.length} items rated by up to ${check.nExperts} experts. ${check.missing?`There were ${check.missing} missing expert ratings.`:'No expert ratings were missing.'} The S-CVI/Ave was ${fmt(ave)}, ${ave>=.90?'meeting':'not meeting'} the .90 criterion. ${cviPass} of ${cviEvaluable} evaluable items met the I-CVI criterion of .78. Modified kappa was classified as Excellent for ${kappaExcellent} items. ${uaVal!==null?`The supplementary S-CVI/UA was ${fmt(uaVal)}.`:'S-CVI/UA could not be summarized because no item had complete ratings.'} Across items, Aiken's V ranged from ${fmt(vMin)} to ${fmt(vMax)} (mean = ${fmt(vMean)}). ${pLow} of ${item.length} items had right-tail p-values below ${alpha}; these were treated as supplementary rather than a universal validity threshold.`;
+function buildReports({m,s,check,item,ave,uaVal,vMean,vMin,vMax,low,cviPass,cviEvaluable,kappaExcellent,pLow,classical,interpretation}){
+ const conf=Math.round(s.conf*100),alpha=s.alpha.toFixed(2),N=item.length;
+ if(m==='aiken'){
+  const lowID=`Item dengan V terendah adalah ${low.Item} (V = ${fmt(low.Aiken_V)}, ${conf}% CI [${fmt(low.Aiken_CI_Lower)}, ${fmt(low.Aiken_CI_Upper)}]).`;
+  const lowEN=`The lowest V was observed for item ${low.Item} (V = ${fmt(low.Aiken_V)}, ${conf}% CI [${fmt(low.Aiken_CI_Lower)}, ${fmt(low.Aiken_CI_Upper)}]).`;
+  return{
+   id:{methods:`Validitas isi dievaluasi menggunakan rating dari panel ahli pada skala ordinal ${s.min} sampai ${s.max}. Untuk setiap item dihitung indeks Aiken’s V (Aiken, 1985) dengan rumus V = Σs / [n(c − 1)], dengan s adalah selisih rating dari skor terendah, n jumlah ahli, dan c jumlah kategori rating. Setiap nilai V disertai ${conf}% confidence interval menggunakan score method Penfield dan Giacobbi (2004). Tidak ada cutoff universal V maupun batas bawah CI yang digunakan. Right-tail probability Aiken (1985) dilaporkan sebagai informasi inferensial tambahan dengan alpha ${alpha}.`,
+       results:`Analisis validitas isi mencakup ${N} item yang dinilai oleh maksimum ${check.nExperts} ahli. ${check.missing?`Terdapat ${check.missing} rating ahli yang kosong.`:'Tidak terdapat rating ahli yang kosong.'} Nilai Aiken’s V antar-item berkisar dari ${fmt(vMin)} hingga ${fmt(vMax)} (rerata = ${fmt(vMean)}). ${lowID} ${pLow} dari ${N} item memiliki right-tail p-value di bawah ${alpha}; probabilitas ini bukan cutoff validitas universal.`},
+   en:{methods:`Content validity was evaluated using expert ratings on an ordered scale from ${s.min} to ${s.max}. Aiken's V (Aiken, 1985) was calculated for each item as V = Σs / [n(c − 1)], where s is the difference between each rating and the lowest possible score, n is the number of experts, and c is the number of rating categories. Each V was accompanied by a ${conf}% score confidence interval following Penfield and Giacobbi (2004). No universal V or lower-CI cutoff was imposed. Right-tail probabilities based on Aiken (1985) were reported as supplementary information using alpha = ${alpha}.`,
+       results:`Content validity analysis included ${N} items rated by up to ${check.nExperts} experts. ${check.missing?`There were ${check.missing} missing expert ratings.`:'No expert ratings were missing.'} Across items, Aiken's V ranged from ${fmt(vMin)} to ${fmt(vMax)} (mean = ${fmt(vMean)}). ${lowEN} ${pLow} of ${N} items had right-tail p-values below ${alpha}; these were treated as supplementary rather than a universal validity threshold.`},
+   interpretation};
+ }
+ const methodID=`Validitas isi dievaluasi menggunakan rating relevansi dari panel ahli pada skala ordinal ${s.min} sampai ${s.max}. ${classical?'Rating 3 dan 4 dikategorikan relevan untuk Content Validity Index (CVI), mengikuti Polit, Beck, dan Owen (2007).':`Rating ${s.cutoff} atau lebih dikategorikan relevan berdasarkan ambang yang ditentukan pengguna.`} Item-level CVI (I-CVI) dihitung sebagai proporsi ahli yang menilai item relevan. Nilai I-CVI ≥ 0,78 dengan sedikitnya tiga ahli dianggap memenuhi kriteria Polit, Beck, dan Owen (2007). Scale-level CVI dengan pendekatan rata-rata (S-CVI/Ave) dihitung sebagai rerata I-CVI antar-item; 0,90 digunakan sebagai kriteria utama mengikuti Polit dan Beck (2006). S-CVI/UA dilaporkan sebagai indeks universal agreement tambahan. Modified kappa (k*) dihitung menggunakan Pc = C(N,A) × 0,5^N dan k* = (I-CVI − Pc)/(1 − Pc).`;
+ const resultID=`Analisis validitas isi mencakup ${N} item yang dinilai oleh maksimum ${check.nExperts} ahli. ${check.missing?`Terdapat ${check.missing} rating ahli yang kosong.`:'Tidak terdapat rating ahli yang kosong.'} Nilai S-CVI/Ave sebesar ${fmt(ave)}, ${ave>=.90?'memenuhi':'belum memenuhi'} kriteria 0,90. ${cviPass} dari ${cviEvaluable} item yang dapat dievaluasi memenuhi kriteria I-CVI 0,78. Modified kappa berada pada kategori Excellent untuk ${kappaExcellent} item. ${uaVal!==null?`Nilai S-CVI/UA adalah ${fmt(uaVal)}.`:'S-CVI/UA tidak dapat diringkas karena tidak ada item dengan rating lengkap.'}`;
+ const methodEN=`Content validity was evaluated using expert relevance ratings on an ordered scale from ${s.min} to ${s.max}. ${classical?'Ratings of 3 and 4 were classified as relevant for the Content Validity Index (CVI), following Polit, Beck, and Owen (2007).':`Ratings of ${s.cutoff} or higher were classified as relevant using a user-specified threshold.`} Item-level CVI (I-CVI) was calculated as the proportion of experts rating each item as relevant; values ≥ .78 based on at least three experts were treated as meeting the criterion described by Polit, Beck, and Owen (2007). Scale-level CVI (S-CVI/Ave) was calculated as the mean I-CVI across items, using .90 as the primary criterion (Polit & Beck, 2006), while S-CVI/UA was reported as a supplementary universal-agreement index. Chance-corrected agreement was summarized using modified kappa (k*), with Pc = C(N,A) × .5^N and k* = (I-CVI − Pc)/(1 − Pc).`;
+ const resultEN=`Content validity analysis included ${N} items rated by up to ${check.nExperts} experts. ${check.missing?`There were ${check.missing} missing expert ratings.`:'No expert ratings were missing.'} The S-CVI/Ave was ${fmt(ave)}, ${ave>=.90?'meeting':'not meeting'} the .90 criterion. ${cviPass} of ${cviEvaluable} evaluable items met the I-CVI criterion of .78. Modified kappa was classified as Excellent for ${kappaExcellent} items. ${uaVal!==null?`The supplementary S-CVI/UA was ${fmt(uaVal)}.`:'S-CVI/UA could not be summarized because no item had complete ratings.'}`;
  return{id:{methods:methodID,results:resultID},en:{methods:methodEN,results:resultEN},interpretation};
 }
 const statusBadge=(v,type='status')=>{
@@ -450,31 +506,52 @@ function drawTable(id,headers,rows,formats={},wrapCols=[]){
 function renderResult(){
  const r=state.result;if(!r)return;
  $('results').hidden=false;
- const s=r.stats;
- $('metrics').innerHTML=[
-  ['S-CVI/Ave',fmt(s.ave),s.ave>=.90?'Memenuhi kriteria':'Belum memenuhi'],
+ const s=r.stats,m=r.method,st=r.settings,conf=Math.round(st.conf*100);
+ $('result-method').textContent=METHOD_SHORT[m];
+ const metrics=m==='cvi'?[
+  ['S-CVI/Ave',fmt(s.ave),s.ave>=.90?'Memenuhi kriteria ≥ 0,90':'Belum memenuhi ≥ 0,90'],
   ['S-CVI/UA',fmt(s.uaVal),'Indeks tambahan'],
-  ["Mean Aiken's V",fmt(s.vMean),'Rerata antar-item'],
-  ['Item memenuhi I-CVI',`${s.cviPass}/${s.cviEvaluable}`,`${s.nExperts} ahli dalam panel`]
- ].map(([name,val,sub])=>`<div class="metric"><div class="metric-label">${escapeHtml(name)}</div><div class="metric-value">${escapeHtml(val)}</div><div class="metric-sub">${escapeHtml(sub)}</div></div>`).join('');
- drawTable('scale-table',['Indeks','Nilai','Kriteria','Keputusan'],r.scale.slice(0,3).map(v=>[v.Metric,fmt(v.Value),v.Criterion,v.Decision]),{},[0,2,3]);
- $('scale-notes').textContent=`S-CVI/Ave ≥ .90 mengacu Polit & Beck (2006). S-CVI/UA merupakan indeks tambahan dan hanya mencakup ${r.item.filter(x=>x.Universal_Agreement!==null).length} item dengan rating lengkap. Rentang Aiken’s V: ${fmt(s.vMin)}–${fmt(s.vMax)}; rerata/rentang bersifat deskriptif.`;
+  ['Item memenuhi I-CVI',`${s.cviPass}/${s.cviEvaluable}`,'Kriteria I-CVI ≥ 0,78'],
+  ['k* kategori Excellent',`${s.kappaExcellent}/${s.nItems}`,'Modified kappa > 0,74']
+ ]:[
+  ["Rerata Aiken's V",fmt(s.vMean),'Rerata antar-item'],
+  ['Rentang V',`${fmt(s.vMin)}–${fmt(s.vMax)}`,`Terendah: ${s.low.Item}`],
+  [`Item p < ${st.alpha.toFixed(2)}`,`${s.pLow}/${s.nItems}`,'Informasi pendukung'],
+  ['Panel ahli',String(s.nExperts),`Skala ${st.min}–${st.max}`]
+ ];
+ $('metrics').innerHTML=metrics.map(([name,val,sub])=>`<div class="metric"><div class="metric-label">${escapeHtml(name)}</div><div class="metric-value">${escapeHtml(val)}</div><div class="metric-sub">${escapeHtml(sub)}</div></div>`).join('');
+ drawTable('scale-table',['Indeks','Nilai','Kriteria','Keputusan'],r.scale.map(v=>[v.Metric,fmt(v.Value),v.Criterion,v.Decision]),{},[0,2,3]);
+ $('scale-notes').textContent=m==='cvi'
+  ?`S-CVI/Ave ≥ .90 mengacu Polit & Beck (2006). S-CVI/UA merupakan indeks tambahan dan hanya mencakup ${s.uaN} item dengan rating lengkap.`
+  :`Rerata dan rentang V bersifat deskriptif. Laporkan V setiap item beserta ${conf}% confidence interval-nya.`;
  drawItemTable();
- drawTable('advanced-table',['Item','Missing','Pc','Universal agreement','Metode Aiken p'],r.item.map(i=>[i.Item,i.Missing_Ratings,fmt(i.Pc_Chance),i.Universal_Agreement===null?'Tidak dievaluasi':i.Universal_Agreement?'Ya':'Tidak',i.Aiken_p_Method]),{},[4]);
+ if(m==='cvi')drawTable('advanced-table',['Item','Missing','Pc','Universal agreement'],r.item.map(i=>[i.Item,i.Missing_Ratings,fmt(i.Pc_Chance),i.Universal_Agreement===null?'Tidak dievaluasi':i.Universal_Agreement?'Ya':'Tidak']),{},[]);
+ else drawTable('advanced-table',['Item','Missing','Σs','n(c − 1)','Metode p Aiken'],r.item.map(i=>[i.Item,i.Missing_Ratings,i.Aiken_S,i.Aiken_Denominator,i.Aiken_p_Method]),{},[4]);
  $('interpretation').textContent=r.interpretation;
+ renderCompare();
  drawTable('criteria-table',['Komponen','Kriteria / penggunaan','Referensi / keterangan'],r.criteria.map(i=>[i.Component,i.Criterion_or_Use,i.Reference_or_Status]),{},[0,1,2]);
  updateReports();
 }
 function drawItemTable(){
  if(!state.result)return;
- const all=state.result.item;
- const filtered=all.filter(i=>(i.Item+' '+i.Item_Text+' '+i.CVI_Status+' '+i.Kappa_Evaluation).toLowerCase().includes(state.search.toLowerCase()));
+ const r=state.result,m=r.method,all=r.item,conf=Math.round(r.settings.conf*100);
+ const filtered=all.filter(i=>(i.Item+' '+i.Item_Text+' '+(i.CVI_Status||'')+' '+(i.Kappa_Evaluation||'')).toLowerCase().includes(state.search.toLowerCase()));
  const lastPage=Math.max(0,Math.ceil(filtered.length/state.pageSize)-1);state.page=clamp(state.page,0,lastPage);
  const pageRows=filtered.slice(state.page*state.pageSize,(state.page+1)*state.pageSize);
- drawTable('item-table',['Item','Teks item','N','Rerata','Setuju','I-CVI','k*','Kategori k*','Aiken V',`${Math.round(currentSettings().conf*100)}% CI`,'Aiken p','Status I-CVI'],pageRows.map(i=>[i.Item,i.Item_Text,i.N_Experts,fmt(i.Mean_Rating,2),`${i.Agree_n}/${i.N_Experts}`,fmt(i.I_CVI),fmt(i.Modified_Kappa),i.Kappa_Evaluation,fmt(i.Aiken_V),`[${fmt(i.Aiken_CI_Lower)}, ${fmt(i.Aiken_CI_Upper)}]`,fmtP(i.Aiken_p),i.CVI_Status]),{7:v=>statusBadge(v,'kappa'),11:v=>statusBadge(v,'status')},[1]);
+ if(m==='cvi')drawTable('item-table',['Item','Teks item','N','Rerata','Setuju','I-CVI','k*','Kategori k*','Status I-CVI'],pageRows.map(i=>[i.Item,i.Item_Text,i.N_Experts,fmt(i.Mean_Rating,2),`${i.Agree_n}/${i.N_Experts}`,fmt(i.I_CVI),fmt(i.Modified_Kappa),i.Kappa_Evaluation,i.CVI_Status]),{7:v=>statusBadge(v,'kappa'),8:v=>statusBadge(v,'status')},[1]);
+ else drawTable('item-table',['Item','Teks item','N','Rerata','Σs','Aiken V',`${conf}% CI`,'Aiken p'],pageRows.map(i=>[i.Item,i.Item_Text,i.N_Experts,fmt(i.Mean_Rating,2),i.Aiken_S,fmt(i.Aiken_V),`[${fmt(i.Aiken_CI_Lower)}, ${fmt(i.Aiken_CI_Upper)}]`,fmtP(i.Aiken_p)]),{},[1]);
  const from=filtered.length?state.page*state.pageSize+1:0,to=Math.min((state.page+1)*state.pageSize,filtered.length);
  $('pagination').innerHTML=`<span>Menampilkan ${from}–${to} dari ${filtered.length} item</span><div class="page-btns"><button type="button" id="prev-page" ${state.page===0?'disabled':''} aria-label="Halaman sebelumnya">‹ Sebelumnya</button><span>${state.page+1} / ${lastPage+1}</span><button type="button" id="next-page" ${state.page>=lastPage?'disabled':''} aria-label="Halaman berikutnya">Berikutnya ›</button></div>`;
  $('prev-page').addEventListener('click',()=>{state.page--;drawItemTable();});$('next-page').addEventListener('click',()=>{state.page++;drawItemTable();});
+}
+function renderCompare(){
+ const r=state.result,panel=$('compare-panel');panel.open=false;
+ if(!r||!r.cviOn){panel.hidden=true;return;}
+ panel.hidden=false;
+ const st=r.settings,conf=Math.round(st.conf*100);
+ $('compare-title').textContent='Belajar: bandingkan dengan '+(r.method==='cvi'?'Aiken’s V':'CVI');
+ $('compare-note').textContent=`Bagian ini untuk memahami perbedaan kedua indeks, bukan untuk dilaporkan, dan tidak ikut diekspor. I-CVI hanya membedakan relevan dan tidak relevan (rating ≥ ${st.cutoff}), sedangkan Aiken’s V memakai seluruh rentang skor ${st.min}–${st.max}. Karena itu, butir yang lolos I-CVI bisa saja memiliki V yang relatif rendah, misalnya bila sebagian besar ahli hanya memberi rating ${st.cutoff}.`;
+ drawTable('compare-table',['Item','Teks item','Rerata','I-CVI','Status I-CVI','Aiken V',`${conf}% CI`],r.item.map(i=>[i.Item,i.Item_Text,fmt(i.Mean_Rating,2),fmt(i.I_CVI),i.CVI_Status,fmt(i.Aiken_V),`[${fmt(i.Aiken_CI_Lower)}, ${fmt(i.Aiken_CI_Upper)}]`]),{4:v=>statusBadge(v,'status')},[1]);
 }
 function updateReports(){if(!state.result)return;const lang=$('report-language').value;const r=state.result.report[lang];$('methods-text').value=r.methods;$('results-text').value=r.results;$('methods-label').textContent=lang==='id'?'Metode (Bahasa Indonesia)':'Methods (English)';$('results-label').textContent=lang==='id'?'Hasil (Bahasa Indonesia)':'Results (English)';}
 function runAnalysis(){
@@ -515,12 +592,19 @@ async function importFile(file){
 }
 function downloadBlob(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);}
 const objSheet=(name,arr)=>({name,headers:Object.keys(arr[0]||{}),rows:arr.map(x=>Object.values(x))});
+const ITEM_KEYS={common:['Item','Item_Text','N_Experts','Missing_Ratings','Mean_Rating'],cvi:['Agree_n','I_CVI','Pc_Chance','Modified_Kappa','Kappa_Evaluation','CVI_Status','Universal_Agreement','CVI_Criterion','CVI_Reference','Kappa_Reference'],aiken:['Aiken_S','Aiken_Denominator','Aiken_V','Aiken_CI_Lower','Aiken_CI_Upper','Aiken_p','Aiken_p_Method','Aiken_p_Note','Aiken_Reference']};
+const pick=(obj,keys)=>{const o={};keys.forEach(k=>o[k]=obj[k]);return o;};
 function resultSheets(){
  const r=state.result;if(!r)throw new Error('Hitung validitas terlebih dahulu.');
+ const m=r.method,st=r.settings;
  const exportIssues=[...r.check.errors,...r.check.warnings];if(!exportIssues.length)exportIssues.push(issue('OK','','','','Tidak ada error atau warning data.'));
- const pub=r.item.map(i=>({Item:i.Item,Item_Text:i.Item_Text,N:i.N_Experts,Mean_Rating:i.Mean_Rating,Agree:`${i.Agree_n}/${i.N_Experts}`,I_CVI:i.I_CVI,Modified_Kappa:i.Modified_Kappa,Kappa_Evaluation:i.Kappa_Evaluation,Aiken_V:i.Aiken_V,CI_Lower:i.Aiken_CI_Lower,CI_Upper:i.Aiken_CI_Upper,Status_I_CVI:i.CVI_Status}));
+ const items=r.item.map(i=>pick(i,[...ITEM_KEYS.common,...ITEM_KEYS[m]]));
+ const pub=m==='cvi'
+  ?r.item.map(i=>({Item:i.Item,Item_Text:i.Item_Text,N:i.N_Experts,Agree:`${i.Agree_n}/${i.N_Experts}`,I_CVI:i.I_CVI,Modified_Kappa:i.Modified_Kappa,Kappa_Evaluation:i.Kappa_Evaluation,Status_I_CVI:i.CVI_Status}))
+  :r.item.map(i=>({Item:i.Item,Item_Text:i.Item_Text,N:i.N_Experts,Mean_Rating:i.Mean_Rating,Aiken_V:i.Aiken_V,CI_Lower:i.Aiken_CI_Lower,CI_Upper:i.Aiken_CI_Upper,Aiken_p:i.Aiken_p}));
  const report=[['Metode (Bahasa Indonesia)',r.report.id.methods],['Hasil (Bahasa Indonesia)',r.report.id.results],['Methods (English)',r.report.en.methods],['Results (English)',r.report.en.results],['Interpretasi berbasis aturan',r.interpretation]].map(([Section,Text])=>({Section,Text}));
- return [objSheet('Hasil_Item',r.item),objSheet('Ringkasan_Skala',r.scale),objSheet('Tabel_Publikasi',pub),objSheet('Draft_Laporan',report),objSheet('Data_Check',exportIssues),objSheet('Kriteria_Dasar',r.criteria),{name:'Data_Input',headers:state.data.headers,rows:state.data.rows},objSheet('Referensi',refData.map(([Reference,URL])=>({Reference,URL})))];
+ const settings=[['Indeks',METHOD_NAME[m]],['Skor minimum',st.min],['Skor maksimum',st.max],...(m==='cvi'?[['Rating dianggap relevan (>=)',st.cutoff]]:[['Confidence interval',`${Math.round(st.conf*100)}%`],['Alpha p-value Aiken',st.alpha]]),['Jumlah item',r.stats.nItems],['Jumlah ahli',r.stats.nExperts],['Tanggal analisis',new Date().toLocaleDateString('sv-SE')],['Aplikasi','Content Validity Calculator (web edition)']].map(([Pengaturan,Nilai])=>({Pengaturan,Nilai}));
+ return [objSheet('Hasil_Item',items),objSheet('Ringkasan_Skala',r.scale),objSheet('Tabel_Publikasi',pub),objSheet('Draft_Laporan',report),objSheet('Pengaturan',settings),objSheet('Data_Check',exportIssues),objSheet('Kriteria_Dasar',r.criteria),{name:'Data_Input',headers:state.data.headers,rows:state.data.rows},objSheet('Referensi',REF_KEYS[m].map(k=>refData[k]).map(([Reference,URL])=>({Reference,URL})))];
 }
 function csvCell(v){
  let s=String(v??'');
@@ -530,7 +614,7 @@ function csvCell(v){
 function downloadResults(type){
  if(!state.result){toast('Hitung validitas terlebih dahulu.');return;}
  try{
-  const today=new Date().toLocaleDateString('sv-SE'),name='hasil_content_validity_'+today;
+  const today=new Date().toLocaleDateString('sv-SE'),name='hasil_'+(state.result.method==='aiken'?'aiken_v':'cvi')+'_'+today;
   if(type==='xlsx'){downloadBlob(XLSXLite.writeXlsx(resultSheets()),name+'.xlsx');toast('File Excel hasil analisis berhasil dibuat.');}
   else{const s=resultSheets()[2];const csv='\uFEFF'+[s.headers,...s.rows].map(row=>row.map(csvCell).join(',')).join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),name+'_publikasi.csv');toast('CSV tabel publikasi berhasil dibuat.');}
  }catch(err){toast('Gagal ekspor: '+err.message);}
@@ -538,8 +622,32 @@ function downloadResults(type){
 function activateTab(tab){
  document.querySelectorAll('.tab-page').forEach(el=>el.hidden=el.id!=='tab-'+tab);
  document.querySelectorAll('[data-tab]').forEach(el=>{const active=el.dataset.tab===tab;el.classList.toggle('active',active);el.setAttribute('aria-current',active?'page':'false');});
- if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
+ const h=tab==='analisis'&&state.method&&!$('workspace').hidden?state.method:tab;
+ if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);
  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setMethod(m,opts={}){
+ if(!METHOD_NAME[m])return;
+ const changed=state.method!==m;state.method=m;document.body.dataset.method=m;
+ document.querySelectorAll('.method-card').forEach(c=>c.classList.toggle('selected',c.dataset.card===m));
+ $('method-name').textContent=METHOD_NAME[m];
+ $('method-picker').hidden=true;$('method-bar').hidden=false;$('workspace').hidden=false;
+ if(changed)clearResult();
+ updateCheck();
+ if(!$('tab-analisis').hidden&&location.hash!=='#'+m)history.replaceState(null,'','#'+m);
+ document.title=(m==='aiken'?'Kalkulator Aiken’s V':'Kalkulator CVI')+' | Content Validity Calculator';
+ if(opts.scroll)$('method-bar').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showPicker(){
+ $('method-picker').hidden=false;$('method-bar').hidden=true;$('workspace').hidden=true;
+ history.replaceState(null,'','#analisis');document.title='Content Validity Calculator | Aiken’s V & CVI';
+ $('method-picker').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function route(){
+ const h=location.hash.slice(1);
+ if(METHOD_NAME[h]){activateTab('analisis');setMethod(h);}
+ else if(['petunjuk','referensi'].includes(h))activateTab(h);
+ else activateTab('analisis');
 }
 function setup(){
  $('reference-list').innerHTML=refData.map(([txt,url])=>`<li>${escapeHtml(txt)}<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a></li>`).join('');
@@ -562,6 +670,9 @@ function setup(){
  });
  ['min-score','max-score','cvi-cutoff','conf','alpha'].forEach(id=>$(id).addEventListener('change',()=>{clearResult();updateCheck();}));
  $('analyze').addEventListener('click',runAnalysis);
+ document.querySelectorAll('.method-card').forEach(c=>c.addEventListener('click',()=>setMethod(c.dataset.card,{scroll:true})));
+ $('change-method').addEventListener('click',showPicker);
+ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.goto)));
  $('item-search').addEventListener('input',e=>{state.search=e.target.value;state.page=0;drawItemTable();});
  $('page-size').addEventListener('change',e=>{state.pageSize=Number(e.target.value);state.page=0;drawItemTable();});
  $('report-language').addEventListener('change',updateReports);
@@ -576,10 +687,10 @@ function setup(){
  ['dragenter','dragover'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add('drag-over');}));
  ['dragleave','drop'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('drag-over');}));
  drop.addEventListener('drop',async e=>{const f=e.dataTransfer?.files?.[0];if(f){try{await importFile(f);}catch(err){toast(err.message);}}});
- activateTab(['analisis','petunjuk','referensi'].includes(location.hash.slice(1))?location.hash.slice(1):'analisis');
+ route();window.addEventListener('hashchange',route);
  updateCheck();
 }
-window.ContentValidityApp={inspectData,evaluateData,parseCSV,example,blankData};
+window.ContentValidityApp={inspectData,evaluateData,parseCSV,example,blankData,setMethod};
 window.addEventListener('DOMContentLoaded',setup);
 })();
 
@@ -595,7 +706,8 @@ window.addEventListener('DOMContentLoaded',setup);
     ['Kolom Item','ID item, misalnya I1, I2, I3. Jangan kosongkan.'],
     ['Kolom Item_Text','Teks item/pernyataan; boleh dikosongkan.'],
     ['Kolom Expert','Rating numerik per ahli. Semua kolom setelah Item_Text dianggap sebagai rating ahli.'],
-    ['Skala default','Rating 1–4; 3 dan 4 dikategorikan relevan pada default CVI.'],
+    ['Skala','Sesuaikan dengan lembar penilaian ahli. CVI klasik memakai 1–4 dengan rating 3 dan 4 relevan; Aiken\'s V bisa memakai skala bertingkat berapa pun, misalnya 1–5.'],
+    ['Indeks','Pilih Aiken\'s V atau CVI di aplikasi sebelum menghitung. Tentukan pilihan ini sebelum data dikumpulkan.'],
     ['Missing value','Sel kosong diperbolehkan, tetapi aplikasi memberi warning.'],
     ['Aiken V','Confidence interval mengikuti Penfield & Giacobbi (2004). Tanpa cutoff V/CI universal.']
    ];
